@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API-CEP</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@200..700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mozilla+Headline:wdth,wght@112.5,200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Cadastre-se</h1>
+        <fieldset id="fieldset" >
+            
+            <label for="nome">Nome:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="sobrenome">Sobrenome:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="rg">RG:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="datanasc">Data de Nascimento:</label>
+            <input type="date" id="datanasc">
+            <br>
+            <label for="estadociv">Estado Civil:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="cpf">CPF:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="escolaridade">Escolaridade:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="email">E-mail:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="telefone">Telefone:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="cep">CEP:</label>
+            <input type="text" id="cep" autocomplete="off">
+            <br>
+            <label for="rua">Rua:</label>
+            <input type="text" id="rua" readonly>
+            <br>
+            <label for="numero">Número:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" readonly>
+            <br>
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" readonly>
+            <br>
+            <label for="estado">Estado:</label>
+            <input type="text" id="estado" readonly>
+            <br>
+            <label for="regiao">Região:</label>
+            <input type="text" id="numero">
+            <br>
+            <label for="ddd">DDD:</label>
+            <input type="text" id="numero">
+            <br>
+            <br>
+            <button onclick="envio()" id="buttom">Enviar</button>
+    <br>
+</body>
+<script>
+    //preencher os inputs com arrow functions
+    const preencherFormulario = (endereco) => {
+    document.getElementById("rua").value = endereco.logradouro;
+    document.getElementById("bairro").value = endereco.bairro;
+    document.getElementById("cidade").value = endereco.localidade;
+    document.getElementById("estado").value = endereco.uf;
+}
+//autopreenchimento
+const cepValido = (cep) => {
+    if (cep.length == 8) {
+        return true;
+    } else {
+        return false;
+    }
+}
+//buscar API
+//Com async e await podemos trabalhar com código assíncrono em um estilo mais parecido com o bom e velho código síncrono.
+const pesquisarCep = async () => {
+    const cep = document.getElementById("cep").value;
+    const url = `http://viacep.com.br/ws/${cep}/json/`;
+    if (cepValido(cep)) {
+        const dados = await fetch(url);
+        const endereco = await dados.json();
+            preencherFormulario(endereco);
+        }
+}
+document.getElementById("cep").addEventListener("focusout", pesquisarCep);
+</script>
+</html>

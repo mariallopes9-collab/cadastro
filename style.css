@@ -1,0 +1,68 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #4b1331;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    text-align: center;
+    font-family: "Mozilla Headline", sans-serif;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 50px;
+
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+   
+  }
+
+  input[type="text"] {
+    width: 90%;
+    padding: 5px;
+    margin-top: 3px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: none;
+    height: 35px;
+    
+  }
+
+  fieldset {
+    background-color: rgba(253, 228, 211, 0.61);
+    color: rgb(53, 4, 34);
+    font-size: 17px;
+    border: none;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 20px;
+    font-family: "Mozilla Headline", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+  }
+
+    #datanasc {
+      background-color: #f0dae6;
+      border: none;
+      color: #75224f;
+      font-size: 18px;
+      border-radius: 15px;
+    }
+
+    #buttom {
+      background-color: #75225073;
+      border: none;
+      border-radius: 5px;
+      font-size: 20px;
+      height: 50px;
+      width: 90px;
+      font-family: "Mozilla Headline", sans-serif;
+      font-optical-sizing: auto;
+    }
+
+    #buttom:hover {
+    background-color: rgb(99, 32, 49);
+    color: #f0dae6;
+    }
